@@ -30,6 +30,13 @@ function gopa_setting($key, $default='') {
 
     return $value;
 }
+
+// Keep legacy page content aligned with the Pantherium CTA as well as the
+// header and footer settings. The replacement preserves same-tab navigation.
+add_filter('the_content', function ($content) {
+    $content = str_ireplace('Join the movement', 'Join The PANTHERIUM', $content);
+    return str_replace(home_url('/get-involved/'), 'https://pantherium.gospelpanthers.com', $content);
+}, 20);
 function gopa_arrow() { return '<span aria-hidden="true">↗</span>'; }
 function gopa_image($post, $class='') { if (has_post_thumbnail($post)) echo get_the_post_thumbnail($post, 'large', ['class'=>$class,'loading'=>'lazy']); }
 add_action('customize_register', function ($c) {
