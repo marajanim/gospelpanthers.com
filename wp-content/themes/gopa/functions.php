@@ -16,7 +16,20 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('gopa', get_theme_file_uri('assets/site.js'), [], filemtime(get_theme_file_path('assets/site.js')), true);
 });
 function gopa_url($slug) { $page=get_page_by_path($slug); return $page ? get_permalink($page) : home_url('/'.$slug.'/'); }
-function gopa_setting($key, $default='') { return get_theme_mod('gopa_'.$key, $default); }
+function gopa_setting($key, $default='') {
+    $value = get_theme_mod('gopa_'.$key, $default);
+
+    // Migrate the original CTA to Pantherium while keeping the setting editable
+    // from Appearance > Customize. Existing custom labels/URLs remain untouched.
+    if ($key === 'join_label' && ($value === '' || $value === 'Join the movement')) {
+        return 'Join The PANTHERIUM';
+    }
+    if ($key === 'join_url' && ($value === '' || $value === home_url('/get-involved/'))) {
+        return 'https://pantherium.gospelpanthers.com';
+    }
+
+    return $value;
+}
 function gopa_arrow() { return '<span aria-hidden="true">↗</span>'; }
 function gopa_image($post, $class='') { if (has_post_thumbnail($post)) echo get_the_post_thumbnail($post, 'large', ['class'=>$class,'loading'=>'lazy']); }
 add_action('customize_register', function ($c) {

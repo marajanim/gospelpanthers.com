@@ -6,7 +6,7 @@ function gopa_content_fields(){
             'skip_label'=>['Skip link','Skip to content'], 'home_label'=>['Logo link accessible name','Gospel Panthers home'],
             'page_prefix'=>['Page breadcrumb prefix','Gospel Panthers'],
             'menu_label'=>['Mobile menu','Menu'], 'nav_label'=>['Navigation accessible name','Main navigation'],
-            'join_label'=>['Header and footer action','Join the movement'], 'join_url'=>['Header and footer action URL','','url'],
+            'join_label'=>['Header and footer action','Join The PANTHERIUM'], 'join_url'=>['Header and footer action URL','https://pantherium.gospelpanthers.com','url'],
             'back_top'=>['Back to top','Back to top'], 'back_movement'=>['Return to collection','Back to the movement'],
             'copyright'=>['Copyright suffix','All Rights Reserved.'],
         ],
